@@ -1,0 +1,21 @@
+{
+  "name": "party-game",
+  "version": "1.0.0",
+  "description": "회식 경품 추첨 미니게임 (휴대폰 동시 참여)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "loadtest": "node scripts/loadtest.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

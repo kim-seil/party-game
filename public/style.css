@@ -1,0 +1,146 @@
+:root {
+  --bg: #1b1440;
+  --bg2: #2a1f5c;
+  --card: rgba(255, 255, 255, 0.08);
+  --line: rgba(255, 255, 255, 0.14);
+  --text: #fff;
+  --muted: #b9b2e0;
+  --accent: #ffcc33;
+  --pink: #ff5c8a;
+  --green: #2bd67b;
+  --red: #ff4d4d;
+  --blue: #4d8bff;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: radial-gradient(circle at 50% -20%, var(--bg2), var(--bg) 70%) fixed;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+}
+.app { max-width: 480px; margin: 0 auto; min-height: 100%; padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+.center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
+.hidden { display: none !important; }
+h1 { font-size: 26px; margin: 0; }
+h2 { font-size: 21px; margin: 0; }
+p { margin: 0; line-height: 1.5; }
+.muted { color: var(--muted); font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+/* 상단 내 정보 바 */
+.topbar { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); }
+.topbar b { color: var(--text); }
+.ticket { background: var(--accent); color: #2a1f00; font-weight: 800; border-radius: 999px; padding: 4px 10px; font-size: 13px; }
+
+input {
+  width: 100%; font-size: 18px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.95); color: #222; outline: none; -webkit-user-select: text; user-select: text;
+}
+button { font-family: inherit; cursor: pointer; }
+.btn {
+  width: 100%; border: 0; border-radius: 16px; padding: 16px; font-size: 19px; font-weight: 800;
+  background: var(--accent); color: #2a1f00; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+}
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
+.btn:disabled { opacity: 0.5; }
+
+.big-emoji { font-size: 64px; line-height: 1; }
+.timer { font-size: 15px; font-weight: 800; background: var(--pink); border-radius: 999px; padding: 4px 12px; min-width: 52px; text-align: center; }
+.countdown { font-size: 140px; font-weight: 900; color: var(--accent); animation: pop 1s infinite; }
+@keyframes pop { 0% { transform: scale(1.3); opacity: 0.4; } 30% { transform: scale(1); opacity: 1; } }
+.spinner { width: 40px; height: 40px; border: 4px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.conn { position: fixed; top: 0; left: 0; right: 0; background: var(--red); text-align: center; padding: 6px; font-size: 14px; z-index: 10; }
+
+/* 순위표 */
+.rank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rank-list li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); }
+.rank-list li.me { outline: 2px solid var(--accent); }
+.rank-list .no { width: 34px; font-weight: 900; text-align: center; }
+.rank-list .nm { flex: 1; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank-list .lb { color: var(--muted); font-size: 14px; }
+
+/* 게임 목록 */
+.game-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 6px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); font-size: 13px; }
+.chip.done { background: rgba(43, 214, 123, 0.2); color: #9ff0c4; }
+
+/* 가위바위보 */
+.rps-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.rps-btn {
+  border: 0; border-radius: 22px; height: 150px; font-size: 60px; color: #fff; background: rgba(255, 255, 255, 0.14);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+}
+.rps-btn small { font-size: 16px; font-weight: 800; }
+.rps-btn.sel { background: var(--blue); outline: 5px solid var(--accent); transform: scale(1.03); }
+.rps-btn.dim { opacity: 0.4; }
+.rps-btn:disabled { opacity: 0.25; }
+.host-hand { font-size: 110px; line-height: 1.1; animation: pop 0.6s 1; }
+.result-banner { font-size: 26px; font-weight: 900; text-align: center; padding: 18px; border-radius: 18px; }
+.result-banner.good { background: rgba(43, 214, 123, 0.25); }
+.result-banner.bad { background: rgba(255, 77, 77, 0.25); }
+
+/* 10초 멈추기 */
+.stop-time { font-size: 84px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.2; color: var(--accent); }
+.stop-btn { height: 130px; font-size: 38px; border-radius: 28px; touch-action: none; }
+.stop-btn.red { background: var(--red); color: #fff; }
+
+/* 다른 색 찾기 */
+.color-grid { display: grid; gap: 6px; width: 100%; aspect-ratio: 1; touch-action: none; transition: opacity 0.2s; }
+.color-grid button { border: 0; border-radius: 10px; width: 100%; height: 100%; }
+.color-grid.locked { opacity: 0.35; }
+
+/* 1~25 */
+.schulte-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; aspect-ratio: 1; touch-action: none; }
+.schulte-grid button {
+  border: 0; border-radius: 12px; font-size: 26px; font-weight: 900; color: #fff; background: rgba(255, 255, 255, 0.14);
+}
+.schulte-grid button.hit { background: rgba(43, 214, 123, 0.25); color: rgba(255, 255, 255, 0.3); }
+.shake { animation: shake 0.3s; background: rgba(255, 77, 77, 0.5) !important; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* 반응속도 */
+.react-zone {
+  flex: 1; min-height: 360px; border: 0; border-radius: 28px; color: #fff; font-size: 26px; font-weight: 900;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 16px;
+  background: #3b3370; touch-action: none;
+}
+.react-zone.wait { background: var(--red); }
+.react-zone.go { background: var(--green); }
+.react-zone .ms { font-size: 64px; }
+.trial-dots { display: flex; gap: 8px; justify-content: center; }
+.trial-dots span { padding: 4px 10px; border-radius: 999px; background: var(--card); font-size: 14px; }
+
+/* 숫자 */
+.num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.num-grid button { border: 0; border-radius: 12px; padding: 12px 0; font-size: 20px; font-weight: 800; background: rgba(255, 255, 255, 0.12); color: #fff; }
+.num-grid button.sel { background: var(--accent); color: #2a1f00; }
+.num-grid button.uniq { background: rgba(43, 214, 123, 0.5); }
+.num-grid button.dup { background: rgba(255, 77, 77, 0.35); }
+.num-grid button small { display: block; font-size: 11px; font-weight: 600; opacity: 0.85; }
+
+/* 룰렛 */
+.slot {
+  height: 120px; border-radius: 22px; background: #0e0a26; border: 3px solid var(--accent);
+  display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 900; overflow: hidden;
+  box-shadow: 0 0 30px rgba(255, 204, 51, 0.35) inset;
+}
+.slot.win { background: var(--accent); color: #2a1f00; animation: flash 0.5s 4; }
+@keyframes flash { 50% { filter: brightness(1.4); transform: scale(1.04); } }
+.prize-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.prize-list li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); }
+.prize-list li.me { background: rgba(255, 204, 51, 0.25); }
+
+.celebrate {
+  position: fixed; inset: 0; z-index: 20; background: rgba(27, 20, 64, 0.92); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 24px;
+}
+.celebrate .big-emoji { font-size: 110px; animation: pop 1s infinite; }
+.celebrate h1 { font-size: 34px; color: var(--accent); }

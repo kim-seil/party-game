@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1440">
+  <title>사회자 진행판</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body { -webkit-user-select: auto; user-select: auto; }
+    .app { gap: 12px; }
+    .btn.sm { padding: 10px 12px; font-size: 15px; width: auto; }
+    .btn.ghost { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .btn.danger { background: var(--red); color: #fff; }
+    .btn.green { background: var(--green); color: #05301a; }
+    .actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .game-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+    .game-row:first-of-type { border-top: 0; }
+    .game-row .nm { flex: 1; font-weight: 700; }
+    .info { white-space: pre-wrap; background: rgba(0, 0, 0, 0.25); border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: 15px; line-height: 1.5; }
+    textarea { width: 100%; min-height: 130px; font-size: 16px; padding: 12px; border-radius: 12px; border: 0; font-family: inherit; }
+    .plist { list-style: none; margin: 8px 0 0; padding: 0; max-height: 360px; overflow: auto; }
+    .plist li { display: flex; align-items: center; gap: 8px; padding: 8px 4px; border-top: 1px solid var(--line); font-size: 15px; }
+    .plist .nm { flex: 1; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #666; }
+    .dot.on { background: var(--green); }
+    .x { background: none; border: 0; color: var(--muted); font-size: 18px; }
+    details summary { cursor: pointer; font-weight: 800; font-size: 17px; }
+    .qr { background: #fff; border-radius: 16px; padding: 12px; width: 100%; max-width: 320px; display: block; margin: 12px auto 6px; }
+    .phase { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--pink); }
+  </style>
+</head>
+<body>
+  <div id="conn" class="conn hidden">서버 연결 끊김 — 재연결 중…</div>
+  <main class="app">
+    <section id="login" class="center">
+      <div class="big-emoji">🎤</div>
+      <h1>사회자 진행판</h1>
+      <form id="lf" class="card" style="width:100%;display:flex;flex-direction:column;gap:10px">
+        <input id="pw" type="password" placeholder="관리자 비밀번호">
+        <p id="lerr" class="muted"></p>
+        <button class="btn">로그인</button>
+      </form>
+    </section>
+
+    <section id="main" class="hidden" style="display:flex;flex-direction:column;gap:12px">
+      <div class="row"><h2>🎤 진행판</h2><span class="phase" id="phase"></span></div>
+
+      <details class="card">
+        <summary>📱 입장 QR코드 (접속 <span id="cnt">0</span>명)</summary>
+        <img class="qr" src="/qr.svg" alt="입장 QR">
+        <p class="muted" style="text-align:center" id="url"></p>
+      </details>
+
+      <div class="card" id="control"></div>
+
+      <div class="card">
+        <h2>🎰 룰렛 경품</h2>
+        <p class="muted" style="margin:6px 0">한 줄에 경품 하나씩 (추첨 순서대로)</p>
+        <textarea id="prizes" placeholder="스타벅스 기프티콘&#10;에어팟&#10;닌텐도 스위치"></textarea>
+        <button class="btn sm ghost" id="savePrizes" style="margin-top:8px">경품 목록 저장</button>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="excl" style="width:auto"> 중복 당첨 방지 (이미 당첨된 사람 제외)</label>
+        <ul class="plist" id="prizeList"></ul>
+      </div>
+
+      <div class="card">
+        <h2>👥 참가자 (<span id="pcount">0</span>명)</h2>
+        <ul class="plist" id="players"></ul>
+      </div>
+
+      <div class="card">
+        <h2>⚠️ 관리</h2>
+        <p class="muted" style="margin:6px 0">리허설 후 실제 행사 전에 초기화하세요. 참가자·점수·당첨 기록이 모두 지워집니다(경품 목록은 유지).</p>
+        <button class="btn sm danger" id="reset">전체 초기화</button>
+      </div>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>
