@@ -85,7 +85,7 @@
     setScreen('join', `
       <div class="center">
         <div class="big-emoji">🎉</div>
-        <h1>회식 경품 이벤트</h1>
+        <h1 class="event-heading">SC M OLED CP 개발1반 팀웍행사</h1>
         <p class="muted">미니게임으로 응모권을 모아<br>마지막 룰렛 추첨에 도전하세요!</p>
         ${msg ? `<p>${esc(msg)}</p>` : ''}
         <form id="f" class="card" style="width:100%;display:flex;flex-direction:column;gap:10px">
@@ -151,6 +151,7 @@
       ${topbar(v)}
       <div class="center" style="flex:0;padding:18px 0 4px">
         <div class="big-emoji">🥂</div>
+        <p class="event-title">SC M OLED CP 개발1반 팀웍행사</p>
         <h2>잠시 후 게임이 시작됩니다</h2>
         <p class="muted">화면을 켜 둔 채로 기다려 주세요</p>
         <p>현재 접속 <b id="pc">0</b>명</p>
